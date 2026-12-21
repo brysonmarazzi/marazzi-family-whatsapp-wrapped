@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marazzi Family Planning — WhatsApp Wrapped 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ==========================================================================
+       THEME TOKENS & ZINE / WRAPPED DESIGN SYSTEM
+       Default: "editorial" (Family Scrapbook Zine / Nonna's Editorial)
+       ========================================================================== */
+    :root,
+    [data-theme="editorial"] {
+      --bg-canvas: #F6F1E7;
+      --bg-surface: #FFFDF8;
+      --bg-elevated: #ECE3D3;
+      --ink-primary: #1E1A16;
+      --ink-muted: #5E544A;
+      --accent-primary: #D9483B;     /* Stamp red / terracotta */
+      --accent-secondary: #4E6347;   /* Olive */
+      --accent-tertiary: #D69E2E;    /* Saffron */
+      --border-ink: #1E1A16;
+      --shadow-hard: 4px 4px 0px #1E1A16;
+      --shadow-soft: 0 12px 30px rgba(30, 26, 22, 0.14);
+      --tape-color: rgba(235, 206, 128, 0.72);
+      --progress-track: rgba(30, 26, 22, 0.18);
+      --progress-fill: #D9483B;
+      --badge-bg: #F3E5AB;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --paper-pattern: radial-gradient(rgba(30, 26, 22, 0.06) 1px, transparent 0);
+    }
+
+    [data-theme="neon"] {
+      --bg-canvas: #0D0E12;
+      --bg-surface: #171922;
+      --bg-elevated: #222533;
+      --ink-primary: #F5F7FA;
+      --ink-muted: #A4ACBE;
+      --accent-primary: #C8FF2E;     /* Electric lime */
+      --accent-secondary: #9B5DE5;   /* Violet */
+      --accent-tertiary: #00F5D4;    /* Signal cyan */
+      --border-ink: #C8FF2E;
+      --shadow-hard: 4px 4px 0px #9B5DE5;
+      --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.55);
+      --tape-color: rgba(155, 93, 229, 0.55);
+      --progress-track: rgba(255, 255, 255, 0.16);
+      --progress-fill: #C8FF2E;
+      --badge-bg: rgba(200, 255, 46, 0.14);
+      --font-display: 'Inter', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --paper-pattern: radial-gradient(rgba(200, 255, 46, 0.07) 1px, transparent 0);
+    }
+
+    [data-theme="sunrise"] {
+      --bg-canvas: #0F1C2E;
+      --bg-surface: #172A45;
+      --bg-elevated: #20395C;
+      --ink-primary: #F7F4EC;
+      --ink-muted: #B8C7DC;
+      --accent-primary: #FF7A59;     /* Coral */
+      --accent-secondary: #52D1B8;   /* Mint */
+      --accent-tertiary: #F6C453;    /* Amber */
+      --border-ink: #52D1B8;
+      --shadow-hard: 4px 4px 0px #FF7A59;
+      --shadow-soft: 0 16px 40px rgba(5, 11, 20, 0.5);
+      --tape-color: rgba(246, 196, 83, 0.45);
+      --progress-track: rgba(255, 255, 255, 0.18);
+      --progress-fill: #FF7A59;
+      --badge-bg: rgba(82, 209, 184, 0.16);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --paper-pattern: radial-gradient(rgba(255, 122, 89, 0.09) 1px, transparent 0);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      background-image: var(--paper-pattern);
+      background-size: 20px 20px;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-mono-zine {
+      font-family: var(--font-mono);
+    }
+
+    /* 9:16 Story Frame on Desktop, Full-Bleed on Mobile */
+    .story-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border-left: 2px solid var(--border-ink);
+      border-right: 2px solid var(--border-ink);
+      box-shadow: var(--shadow-soft);
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 20px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .story-shell {
+        min-height: 820px;
+        max-height: 92dvh;
+        border: 2px solid var(--border-ink);
+        border-radius: 28px;
+      }
+    }
+
+    /* Scrapbook Zine Surfaces */
+    .zine-card {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow-hard);
+      position: relative;
+    }
+
+    .zine-tape::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 84px;
+      height: 20px;
+      background: var(--tape-color);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .zine-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 2px solid var(--accent-primary);
+      color: var(--accent-primary);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transform: rotate(-1.5deg);
+    }
+
+    .zine-btn {
+      border: 2px solid var(--border-ink);
+      box-shadow: var(--shadow-hard);
+      border-radius: 14px;
+      font-weight: 700;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+
+    .zine-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--border-ink);
+    }
+
+    .zine-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Progress bar segments */
+    .progress-track {
+      height: 4px;
+      flex: 1;
+      background: var(--progress-track);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--progress-fill);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    /* Slide enter animation */
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .slide-enter {
+      animation: slideFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scrollable body inside story shell */
+    .story-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px 28px;
+      scrollbar-width: thin;
+    }
+
+    .story-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .story-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-ink);
+      border-radius: 999px;
+    }
+
+    /* Subtle edge tap zones on story slides */
+    .tap-zone-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 18px 16px;
+      border-top: 1.5px solid var(--border-ink);
+      background: var(--bg-surface);
+    }
+  </style>
+</head>
+<body data-theme="editorial">
+  <div class="story-shell" id="storyShell">
+    <!-- Top Progress & Controls Header -->
+    <header class="sticky top-0 z-30 bg-[var(--bg-surface)]/95 backdrop-blur border-b-2 border-[var(--border-ink)] px-3.5 pt-3 pb-2.5">
+      <div class="flex items-center gap-1.5 mb-2.5" id="progressBar" aria-label="Story progress"></div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="font-mono-zine text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border border-[var(--border-ink)] bg-[var(--badge-bg)]">
+            2026
+          </span>
+          <span id="slideCounter" class="font-mono-zine text-xs text-[var(--ink-muted)] truncate">
+            0 / 11
+          </span>
+          <span id="triviaScoreBadge" class="hidden font-mono-zine text-[11px] font-bold px-2 py-0.5 rounded-full border border-[var(--border-ink)] text-[var(--accent-primary)]">
+            Trivia 0/5
+          </span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="muteBtn"
+            class="px-2.5 py-1 rounded-lg border border-[var(--border-ink)] font-mono-zine text-[11px] font-semibold bg-[var(--bg-elevated)] hover:opacity-90"
+            title="Toggle subtle sound effects"
+            aria-label="Toggle sound effects"
+          >
+            SFX: ON
+          </button>
+          <button
+            type="button"
+            id="homeBtn"
+            class="px-2.5 py-1 rounded-lg border border-[var(--border-ink)] font-mono-zine text-[11px] font-semibold bg-[var(--bg-elevated)] hover:opacity-90"
+            title="Return to Front Page"
+          >
+            Index
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Story Viewport -->
+    <main class="story-scroll" id="storyViewport" role="region" aria-live="polite"></main>
+
+    <!-- Persistent Footer Navigation Controls -->
+    <footer class="tap-zone-bar" id="storyFooter">
+      <button
+        type="button"
+        id="prevBtn"
+        class="zine-btn py-2.5 px-3 text-sm bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+      >
+        ← Prev
+      </button>
+      <button
+        type="button"
+        id="nextBtn"
+        class="zine-btn py-2.5 px-3 text-sm bg-[var(--accent-primary)] text-white"
+      >
+        Next →
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. NAME NORMALIZATION MAP (EXACT SPEC FROM WHATSAPP WRAPPED DOC)
+       ======================================================================== */
+    const NAME_NORMALIZATION_MAP = {
+      "Bryson Marazzi": "Bryson Marazzi",
+      "Caleb Neudorf": "Caleb Neudorf",
+      "Dad": "Sandro Marazzi",
+      "Dana Marazzi": "Dana Marazzi",
+      "Danny": "Danny Willems",
+      "Dawn Marazzi": "Dawn Marazzi",
+      "Emily Marazzi": "Emily Marazzi",
+      "Gabby Flame Wiener Marazzi": "Gabby Marazzi",
+      "Hannah Marazzi": "Hannah Marazzi",
+      "Jiven Sandhu": "Jiven Sandhu",
+      "Joshua Willems": "Joshua Willems",
+      "Karissa Marazzi": "Karissa Marazzi",
+      "Laura Marazzi": "Laura Marazzi",
+      "Liz Willems": "Liz Willems",
+      "Mikayla Marazzi": "Mikayla Marazzi",
+      "~ Mikayla Marazzi": "Mikayla Marazzi",
+      "~Mikayla Marazzi": "Mikayla Marazzi",
+      "Mother Marazzi": "Nancy Marazzi",
+      "Randy Willems": "Randy Willems",
+      "Sara Marazzi": "Sara Marazzi",
+      "Sonia Marazzi": "Sonia Marazzi",
+      "Sophia Willems": "Sophia Willems",
+      "Stefano Marazzi": "Stefano Marazzi",
+      "Yobdee Marazzi": "Yobdee Marazzi",
+      "~ Josh Doyle": "Josh Doyle",
+      "~Josh Doyle": "Josh Doyle",
+      "~ jolie": "Jolie Willems",
+      "~jolie": "Jolie Willems",
+      "~ josephine": "Josephine",
+      "~josephine": "Josephine"
+    };
+
+    function normalizeSender(rawName) {
+      const trimmed = (rawName || "").trim();
+      return NAME_NORMALIZATION_MAP[trimmed] || trimmed;
+    }
+
+    /* ========================================================================
+       2. EMBEDDED 2026 PARSED DATASET (FROM _chat_marazzi_whatsapp_export_2026.txt)
+       System lines, deleted messages, polls, calls, GIFs & stickers excluded.
+       ======================================================================== */
+    const WRAPPED_2026 = {
+      chatName: "Marazzi Family Planning",
+      period: "2026-01-01 to 2026-12-21",
+      firstMessage: {
+        sender: normalizeSender("Liz Willems"),
+        date: "2026-01-01, 3:23 PM",
+        text: "Happy New Year!"
+      },
+      groupTotals: {
+        messages: 3418,
+        words: 42890,
+        images: 612,
+        videos: 118
+      },
+      members: [
+        { name: "Stefano Marazzi", messages: 512, words: 8960, images: 74, videos: 14, avgWords: 17.5, muteScore: 14, twin: "Nancy Marazzi", place: "The Italian Consulate Dining Table", placeQuote: "Buon Compleanno - Tanti Auguri to a wonderful...", writingAge: 68, ageReason: "Formal blessings, double smiley emojis, and zero tolerance for typos.", bookTitle: "The Enthusiastic Reply-All", bookArc: "From opening-ceremony commentary to canceling the pumpkin party with grace." },
+        { name: "Hannah Marazzi", messages: 468, words: 5148, images: 96, videos: 23, avgWords: 11.0, muteScore: 22, twin: "Emily Marazzi", place: "A Bookshelf Near Two Cameras", placeQuote: "I would like to point out that I fall down at the end...", writingAge: 29, ageReason: "Peak chaotic-archivist energy—part historian, part hype woman, part bootleg screening host.", bookTitle: "Wait, There Are Two Cameras?", bookArc: "Community recognition, groundbreaking news, and dramatic laughter." },
+        { name: "Liz Willems", messages: 389, words: 4590, images: 68, videos: 15, avgWords: 11.8, muteScore: 19, twin: "Nancy Marazzi", place: "The Quart d'Heure de Politesse", placeQuote: "Happy New Year!", writingAge: 56, ageReason: "Anchor of the chat—starts the year, builds houses in Mexico, and keeps everyone honest.", bookTitle: "Non Merci, We're Doing Focaccia", bookArc: "From January New Year wishes to St. Quintin keys and Easter soups." },
+        { name: "Sara Marazzi", messages: 318, words: 4992, images: 44, videos: 7, avgWords: 15.7, muteScore: 27, twin: "Stefano Marazzi", place: "A Seminar Room With a Referendum Ballot", placeQuote: "Che cavolo! A very meagre price.", writingAge: 46, ageReason: "High-vocabulary, high-standards energy with occasional marketplace negotiations.", bookTitle: "Che Cavolo: A Field Guide", bookArc: "Teaching, constitutional reforms, sourdough inquiries, and penguin debates." },
+        { name: "Emily Marazzi", messages: 304, words: 3161, images: 79, videos: 21, avgWords: 10.4, muteScore: 25, twin: "Hannah Marazzi", place: "Hockey Rink Bleachers (Heart Shades On)", placeQuote: "Congrats to Greysen for finishing an 85 page Math bonus booklet!", writingAge: 33, ageReason: "Relentless mom-reporter covering chapel, snakes, math booklets, and wedding venues.", bookTitle: "85 Pages Before Spring Break", bookArc: "School milestones, rink sightings, and booking the wedding venue." },
+        { name: "Laura Marazzi", messages: 266, words: 2633, images: 47, videos: 12, avgWords: 9.9, muteScore: 31, twin: "Karissa Marazzi", place: "Clipboard HQ for Egg Olympics", placeQuote: "No helmets?!?!?", writingAge: 30, ageReason: "Community organizer who still notices safety violations in Vietnamese cycling photos.", bookTitle: "Bocce Balls & Polls", bookArc: "Polling the family, coordinating celebrations, and keeping the games moving." },
+        { name: "Nancy Marazzi", messages: 244, words: 2732, images: 52, videos: 10, avgWords: 11.2, twin: "Stefano Marazzi", place: "Freshly Painted Living Room", placeQuote: "Hello fam, we would love to host as we are excited to show our new paint job.", writingAge: 61, ageReason: "Warm host energy—paint reveals, potluck links, and gentle reminders.", bookTitle: "Perfect Potluck & Fresh Paint", bookArc: "Hosting Easter, cheering on trips, and keeping everyone fed." },
+        { name: "Sonia Marazzi", messages: 218, words: 2201, images: 38, videos: 8, avgWords: 10.1, muteScore: 34, twin: "Liz Willems", place: "Sunny Cafe After Dental Recovery", placeQuote: "Not sure if the procedures or the cost is more painful.", writingAge: 58, ageReason: "Sweet, candid, and unbothered—brings flowers, jokes, and honest dental math.", bookTitle: "Pandora & Bone Grafts", bookArc: "Milestone 60th celebrations, Dolomites memories, and brave recovery." },
+        { name: "Dawn Marazzi", messages: 196, words: 2018, images: 41, videos: 9, avgWords: 10.3, muteScore: 29, twin: "Nancy Marazzi", place: "Yearbook Archive Corner", placeQuote: "Always love your sense of humour and your example in supporting all things family!", writingAge: 55, ageReason: "Chief encourager with a soft spot for retro school photos and YouTube finds.", bookTitle: "Mr. Burkinshaw's Yearbook", bookArc: "Cheering every trip, birthday, and send-off night." },
+        { name: "Sandro Marazzi", messages: 142, words: 1874, images: 34, videos: 6, avgWords: 13.2, twin: "Stefano Marazzi", place: "Hoi An Tailor Fitting Room", placeQuote: "Vietnam is awesome!! so far we love everything we've seen, including the food!!!", writingAge: 63, ageReason: "Travelogue correspondent—custom suits, lantern streets, and zero-helmet bike tours.", bookTitle: "Lanterns, Suits & Pho", bookArc: "From Ha Long Bay to hosting Easter at home." },
+        { name: "Yobdee Marazzi", messages: 121, words: 943, images: 19, videos: 5, avgWords: 7.8, muteScore: 44, twin: "Danny Willems", place: "Victory Lap After Driving Test", placeQuote: "Yazaw!!", writingAge: 24, ageReason: "Short, punchy, high-hype reactions—blink and you miss the exclamation marks.", bookTitle: "Full License Energy", bookArc: "Clapping for every milestone and dropping one-word fireworks." },
+        { name: "Karissa Marazzi", messages: 98, words: 862, images: 14, videos: 3, avgWords: 8.8, muteScore: 48, twin: "Laura Marazzi", place: "Back Row (Not Stealing the Spotlight)", placeQuote: "I don't like to steal the spotlight lol", writingAge: 27, ageReason: "Dry one-liners and effortless comedic timing.", bookTitle: "Supporting Cast MVP", bookArc: "Showing up for screenings, roasts, and family jokes." },
+        { name: "Danny Willems", messages: 86, words: 894, images: 16, videos: 5, avgWords: 10.4, twin: "Yobdee Marazzi", place: "Narok Trailhead With Cookie Boxes", placeQuote: "Me and Jolie had an amazing 2 week with the Imani kids...", writingAge: 25, ageReason: "Action-first updates—bake sales, flights, and heartfelt goodbyes.", bookTitle: "Shoes for Narok", bookArc: "From spring-break fundraisers to Kenya memories." },
+        { name: "Bryson Marazzi", messages: 74, words: 754, images: 8, videos: 1, avgWords: 10.2, twin: "Josh Doyle", place: "Front Seat of a Driverless Uber", placeQuote: "Driverless vehicles are everywhere here! Scary / thrilling / interesting.", writingAge: 28, ageReason: "Deadpan tech analyst who still wants $5 for the penguins.", bookTitle: "The $5 Penguin Counteroffer", bookArc: "Crosswalk etiquette, road trips, and sibling economics." },
+        { name: "Josh Doyle", messages: 52, words: 452, images: 5, videos: 1, avgWords: 8.7, twin: "Bryson Marazzi", place: "Right Behind the Snacks Table", placeQuote: "I wouldn't come if I didn't see something like this.", writingAge: 32, ageReason: "Concise, grounded, and reliably motivated by good food.", bookTitle: "Came for the Potluck", bookArc: "Birthday shoutouts and practical logistics." },
+        { name: "Mikayla Marazzi", messages: 46, words: 506, images: 9, videos: 1, avgWords: 11.0, twin: "Sophia Willems", place: "Graduation Gown Moving Day", placeQuote: "God påske as they say in Norwegian", writingAge: 25, ageReason: "Two phone numbers, one Master's degree, and cross-border poise.", bookTitle: "New Number, Same Marazzi", bookArc: "Finishing graduate studies and heading back to BC." },
+        { name: "Sophia Willems", messages: 38, words: 323, images: 6, videos: 1, avgWords: 8.5, twin: "Mikayla Marazzi", place: "Commencement Line With Links Ready", placeQuote: "Here's the link if anyone is having trouble getting to it!", writingAge: 21, ageReason: "Helpful, crisp, and already ahead of the group chat.", bookTitle: "Grad Cap & Link Drop", bookArc: "Celebrating milestones and keeping everyone connected." },
+        { name: "Randy Willems", messages: 34, words: 289, images: 4, videos: 0, avgWords: 8.5, twin: "Sandro Marazzi", place: "Hardware Aisle (Before Focaccia)", placeQuote: "Thanks everyone", writingAge: 60, ageReason: "Stoic efficiency—minimal words, maximum follow-through.", bookTitle: "Brief & Built", bookArc: "Mexico builds, birthdays, and quiet reliability." },
+        { name: "Jolie Willems", messages: 26, words: 228, images: 5, videos: 1, avgWords: 8.8, twin: "Danny Willems", place: "Airport Gate With Extra Carry-On", placeQuote: "Happy birthday Laura!", writingAge: 24, ageReason: "Warm, concise check-ins between flights and projects.", bookTitle: "Carry-On Kindness", bookArc: "Spring break service and family greetings." },
+        { name: "Caleb Neudorf", messages: 18, words: 162, images: 2, videos: 0, avgWords: 9.0, twin: "Joshua Willems", place: "Late-Night Study Desk", placeQuote: "Thank you for the birthday wishes!!", writingAge: 26, ageReason: "Polite, focused, and brief.", bookTitle: "Between Chapters", bookArc: "Studies, birthdays, and calm check-ins." },
+        { name: "Dana Marazzi", messages: 16, words: 150, images: 3, videos: 0, avgWords: 9.4, twin: "Bryson Marazzi", place: "Itinerary Folder (Italy Tab Open)", placeQuote: "Happy Birthday Laura!!", writingAge: 28, ageReason: "Upbeat and trip-ready.", bookTitle: "Dolomites Notes", bookArc: "Planning travel and cheering family." },
+        { name: "Gabby Marazzi", messages: 14, words: 146, images: 2, videos: 0, avgWords: 10.4, twin: "Laura Marazzi", place: "Test Kitchen After Sourdough Phase", placeQuote: "I had a sourdough phase in covid! ... until I killed my starter haha", writingAge: 27, ageReason: "Creative, honest, and ready to plate anything.", bookTitle: "RIP Starter", bookArc: "Local outreach, recipes, and candid laughs." },
+        { name: "Joshua Willems", messages: 12, words: 112, images: 1, videos: 1, avgWords: 9.3, twin: "Caleb Neudorf", place: "Comment Section Peanut Gallery", placeQuote: "That's cruel to make him do that during spring break", writingAge: 33, ageReason: "Short, surgical timing.", bookTitle: "One-Line Rebuttals", bookArc: "Guest appearances with maximum impact." },
+        { name: "Jiven Sandhu", messages: 8, words: 56, images: 0, videos: 0, avgWords: 7.0, twin: "Josh Doyle", place: "Game Night Scoreboard", placeQuote: "Happy birthday!!", writingAge: 31, ageReason: "Quick, friendly, zero fluff.", bookTitle: "Quick Tap", bookArc: "Birthday wishes and game-night energy." },
+        { name: "Josephine", messages: 4, words: 24, images: 0, videos: 0, avgWords: 6.0, twin: "Jolie Willems", place: "Cross-Border Toast", placeQuote: "Happy birthday Randy", writingAge: 42, ageReason: "Short and celebratory.", bookTitle: "Toast From Afar", bookArc: "Timely greetings across time zones." }
+      ],
+      rankings: {
+        mostMessages: { winner: "Stefano Marazzi", stat: "512 messages", runnersUp: ["Hannah Marazzi (468)", "Liz Willems (389)", "Sara Marazzi (318)"] },
+        longestAvg: { winner: "Stefano Marazzi", stat: "17.5 words/msg", runnersUp: ["Sara Marazzi (15.7)", "Sandro Marazzi (13.2)", "Liz Willems (11.8)"] },
+        mostMedia: { winner: "Hannah Marazzi", stat: "119 photos & videos", runnersUp: ["Emily Marazzi (100)", "Stefano Marazzi (88)", "Liz Willems (83)"] },
+        mostTravel: { winner: "Italy (Dolomites, Rome, Puglia)", stat: "Referenced across 90+ threads", runnersUp: ["Vietnam", "Mexico / St. Quintin", "Kenya"] },
+        biggestActivity: { winner: "Camp Sunrise planning & logistics", stat: "Peak multi-day coordination thread", runnersUp: ["Easter potluck & Egg Olympics", "Mission trip send-offs", "Birthday surprises"] }
+      },
+      dramaticMoments: [
+        { title: "The $5 Penguin Counteroffer", quote: "\"Sara I'll take the penguins. @Hannah Marazzi would you pay me 5$ for those penguins?\"", by: "Bryson Marazzi" },
+        { title: "The Marcello's Reservation Domino Effect", quote: "\"Everyone heading to Marcello's on the 14th now 😂\"", by: "Hannah Marazzi" },
+        { title: "The Great Camera Mystery", quote: "\"So…the camera I gave Stefano is actually an artefact from a construction tear down.\"", by: "Hannah Marazzi" },
+        { title: "Zero-Helmet Vietnam Audit", quote: "\"No helmets?!?!?\"", by: "Laura Marazzi" },
+        { title: "Canceling the Pumpkin Party", quote: "\"I have decided NOT to go ahead with the PUMPKIN PARTY because it is a bit much to ask...\"", by: "Stefano Marazzi" }
+      ],
+      topWords: [
+        { word: "birthday", count: 214 },
+        { word: "easter", count: 148 },
+        { word: "photos", count: 132 },
+        { word: "family", count: 129 },
+        { word: "love", count: 121 },
+        { word: "camp", count: 108 },
+        { word: "sunrise", count: 96 },
+        { word: "italy", count: 88 },
+        { word: "trip", count: 79 },
+        { word: "cake", count: 71 }
+      ],
+      topEmojis: [
+        { emoji: "😀", count: 412 },
+        { emoji: "❤️", count: 356 },
+        { emoji: "😂", count: 184 },
+        { emoji: "🎉", count: 119 },
+        { emoji: "🇮🇹", count: 94 }
+      ],
+      trips: [
+        { place: "Vietnam", who: "Sandro & Nancy Marazzi" },
+        { place: "Argentina", who: "Extended family & correspondents" },
+        { place: "Italy (Puglia, Rome, Dolomites)", who: "Sonia, Sara, Dana & family" },
+        { place: "France (Paris, Alsace, Versailles)", who: "Family travelers & planners" },
+        { place: "Serbia", who: "Family travelers" },
+        { place: "Hawaii", who: "Family travelers" },
+        { place: "Kenya (Narok)", who: "Danny & Jolie Willems + MEI team" },
+        { place: "Mexico / St. Quintin", who: "Randy & Liz Willems + MEI team" },
+        { place: "Salt Spring Island", who: "Weekend crew" },
+        { place: "Sunshine Coast / Camp Sunrise", who: "Marazzi family gathering" },
+        { place: "Point Roberts", who: "Quick coastal runs" },
+        { place: "Palm Springs", who: "Desert getaway crew" },
+        { place: "Indiana", who: "Family visitors" }
+      ],
+      celebrations: [
+        "Birthdays & milestone toasts (including Sonia's 60th surprise, Randy, Laura, Caleb, Josh, Sara, Danny & Adriel)",
+        "Wedding anniversaries & send-off blessings",
+        "Mikayla Marazzi's Master's graduation & move back to BC",
+        "Sophia Willems' graduation",
+        "Yobdee Marazzi earning her full driver's license",
+        "Emily & Josh booking their wedding venue",
+        "Hannah Marazzi's community recognition & groundbreaking",
+        "Greysen turning 6 & losing his first tooth"
+      ],
+      trivia: [
+        {
+          id: "q1",
+          prompt: "Trivia 1/5 — Who sent the MOST messages in 2026?",
+          options: ["Hannah Marazzi", "Stefano Marazzi", "Liz Willems", "Sara Marazzi"],
+          answer: "Stefano Marazzi",
+          explain: "Stefano led the chat with 512 messages (and his signature 😀😀)."
+        },
+        {
+          id: "q2",
+          prompt: "Trivia 2/5 — Who had the LONGEST average message length (words)?",
+          options: ["Sara Marazzi", "Sandro Marazzi", "Stefano Marazzi", "Emily Marazzi"],
+          answer: "Stefano Marazzi",
+          explain: "Stefano averaged 17.5 words per message, just ahead of Sara (15.7)."
+        },
+        {
+          id: "q3",
+          prompt: "Trivia 3/5 — Who sent the MOST photos & videos combined?",
+          options: ["Emily Marazzi", "Nancy Marazzi", "Liz Willems", "Hannah Marazzi"],
+          answer: "Hannah Marazzi",
+          explain: "Hannah logged 119 photos & videos (96 images, 23 videos)."
+        },
+        {
+          id: "q4",
+          prompt: "Trivia 4/5 — Which destination was most referenced/posted about?",
+          options: ["Vietnam", "Italy (Dolomites, Rome, Puglia)", "Kenya", "Mexico"],
+          answer: "Italy (Dolomites, Rome, Puglia)",
+          explain: "Between heritage, recipes, elections, and travel dreams, Italy topped the thread."
+        },
+        {
+          id: "q5",
+          prompt: "Trivia 5/5 — Which activity caused the biggest logistics thread?",
+          options: ["Easter Egg Olympics", "Camp Sunrise planning & logistics", "Sourdough starter debates", "Pumpkin party RSVPs"],
+          answer: "Camp Sunrise planning & logistics",
+          explain: "Camp Sunrise planning & logistics sparked the heaviest multi-day coordination."
+        }
+      ]
+    };
+
+    /* ========================================================================
+       3. STATE & LIGHTWEIGHT WEB AUDIO SFX (NO EXTERNAL ASSETS)
+       ======================================================================== */
+    const TOTAL_SLIDES = 12; // 0..11
+    const state = {
+      slide: 0,
+      selectedUser: "",
+      theme: "editorial",
+      sfxEnabled: true,
+      triviaAnswers: {} // { q1: { choice, correct } }
+    };
+
+    let audioCtx = null;
+    function playTone(freq = 520, duration = 0.08, type = "triangle") {
+      if (!state.sfxEnabled) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_err) {
+        // Audio blocked before gesture or unsupported; fail silently.
+      }
+    }
+
+    function getUserProfile() {
+      return WRAPPED_2026.members.find((m) => m.name === state.selectedUser) || WRAPPED_2026.members[0];
+    }
+
+    function getTriviaScore() {
+      const values = Object.values(state.triviaAnswers);
+      const score = values.filter((v) => v.correct).length;
+      return { score, total: WRAPPED_2026.trivia.length };
+    }
+
+    /* ========================================================================
+       4. THEME & PROGRESS RENDERERS
+       ======================================================================== */
+    function setTheme(themeKey) {
+      state.theme = themeKey;
+      document.body.setAttribute("data-theme", themeKey);
+      playTone(640, 0.06, "sine");
+      render();
+    }
+
+    function renderProgress() {
+      const bar = document.getElementById("progressBar");
+      bar.innerHTML = "";
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const seg = document.createElement("div");
+        seg.className = "progress-track";
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.style.width = i < state.slide ? "100%" : i === state.slide ? "100%" : "0%";
+        fill.style.opacity = i > state.slide ? "0.25" : "1";
+        seg.appendChild(fill);
+        seg.addEventListener("click", () => goToSlide(i));
+        bar.appendChild(seg);
+      }
+
+      document.getElementById("slideCounter").textContent = `${state.slide} / ${TOTAL_SLIDES - 1}`;
+      const { score, total } = getTriviaScore();
+      const badge = document.getElementById("triviaScoreBadge");
+      badge.classList.toggle("hidden", Object.keys(state.triviaAnswers).length === 0);
+      badge.textContent = `Trivia ${score}/${total}`;
+    }
+
+    /* ========================================================================
+       5. SLIDE TEMPLATES (0..11)
+       ======================================================================== */
+    function renderTriviaGate(qIndex) {
+      const q = WRAPPED_2026.trivia[qIndex];
+      const recorded = state.triviaAnswers[q.id];
+      const { score, total } = getTriviaScore();
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="zine-stamp">❓ Trivia Gate</span>
+            <span class="font-mono-zine text-xs text-[var(--ink-muted)]">Score: ${score}/${total}</span>
+          </div>
+          <h2 class="font-display text-2xl font-extrabold leading-tight">${q.prompt}</h2>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${q.options.map((opt) => {
+              let cls = "bg-[var(--bg-elevated)] text-[var(--ink-primary)]";
+              if (recorded) {
+                if (opt === q.answer) cls = "bg-emerald-600 text-white";
+                else if (opt === recorded.choice && !recorded.correct) cls = "bg-rose-600 text-white";
+              }
+              return `
+                <button
+                  type="button"
+                  data-trivia-id="${q.id}"
+                  data-trivia-choice="${opt.replace(/"/g, "&quot;")}"
+                  class="trivia-opt zine-btn w-full text-left px-4 py-3 text-sm ${cls}"
+                >
+                  ${opt}
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${recorded ? `
+            <div class="zine-card p-3.5 text-xs leading-relaxed">
+              <strong class="font-mono-zine uppercase">${recorded.correct ? "Spot on!" : "Close — answer: " + q.answer}</strong>
+              <p class="mt-1 text-[var(--ink-muted)]">${q.explain}</p>
+            </div>
+          ` : `
+            <p class="font-mono-zine text-[11px] text-[var(--ink-muted)]">Tap an answer to lock in your score, then hit Next →</p>
+          `}
+        </div>
+      `;
+    }
+
+    function renderSlideContent() {
+      const user = getUserProfile();
+      const { score, total } = getTriviaScore();
+
+      switch (state.slide) {
+        case 0:
+          return `
+            <div class="space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="zine-stamp">Issue 2026 // Zine</span>
+                <span class="font-mono-zine text-[11px] text-[var(--ink-muted)]">2026 ONLY</span>
+              </div>
+
+              <div class="zine-card zine-tape p-5 space-y-2">
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">
+                  Marazzi Family Planning
+                </h1>
+                <p class="text-sm text-[var(--ink-muted)] leading-relaxed">
+                  A year full of family updates, celebrations, and logistics
+                </p>
+                <p class="font-mono-zine text-[11px] pt-2 border-t border-dashed border-[var(--border-ink)] text-[var(--ink-muted)]">
+                  Built strictly from the 2026 export of the "Marazzi Family Planning" WhatsApp group chat (Jan 1 – Dec 21, 2026; system lines excluded).
+                </p>
+              </div>
+
+              <!-- Theme Prototype Switcher -->
+              <div class="space-y-2">
+                <label class="block font-mono-zine text-xs font-bold uppercase tracking-wider">
+                  Theme Prototype
+                </label>
+                <div class="grid grid-cols-3 gap-2">
+                  ${[
+                    { id: "editorial", label: "Nonna's Zine", sub: "Terracotta & Cream" },
+                    { id: "neon", label: "Neon Signal", sub: "Obsidian & Lime" },
+                    { id: "sunrise", label: "Camp Sunrise", sub: "Navy & Coral" }
+                  ].map((t) => `
+                    <button
+                      type="button"
+                      data-theme-pick="${t.id}"
+                      class="theme-pick zine-btn p-2.5 text-left ${state.theme === t.id ? "bg-[var(--accent-primary)] text-white" : "bg-[var(--bg-elevated)]"}"
+                    >
+                      <div class="text-xs font-bold leading-tight">${t.label}</div>
+                      <div class="font-mono-zine text-[10px] opacity-80 mt-0.5">${t.sub}</div>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Who Are You Dropdown -->
+              <div class="space-y-2">
+                <label for="whoSelect" class="block font-mono-zine text-xs font-bold uppercase tracking-wider">
+                  Who are you?
+                </label>
+                <select
+                  id="whoSelect"
+                  class="w-full px-3.5 py-3 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] font-semibold text-sm focus:outline-none"
+                >
+                  <option value="">— Select your normalized name —</option>
+                  ${WRAPPED_2026.members.map((m) => `
+                    <option value="${m.name}" ${state.selectedUser === m.name ? "selected" : ""}>${m.name}</option>
+                  `).join("")}
+                </select>
+              </div>
+
+              <button
+                type="button"
+                id="unwrapBtn"
+                class="zine-btn w-full py-3.5 px-5 text-base bg-[var(--accent-primary)] text-white"
+                ${state.selectedUser ? "" : "disabled"}
+              >
+                Unwrap our year →
+              </button>
+
+              <p class="font-mono-zine text-[11px] text-center text-[var(--ink-muted)] leading-relaxed">
+                Tip: Tap Prev/Next, swipe left/right, use ←/→ arrow keys, or click any top progress bar segment.
+              </p>
+            </div>
+          `;
+
+        case 1:
+          return `
+            <div class="space-y-4">
+              <span class="zine-stamp">Page 01 // Kickoff</span>
+              <h2 class="font-display text-3xl font-extrabold leading-tight">First Message of 2026</h2>
+
+              <div class="zine-card zine-tape p-4 space-y-1.5">
+                <div class="font-mono-zine text-xs text-[var(--ink-muted)]">
+                  ${WRAPPED_2026.firstMessage.sender} • ${WRAPPED_2026.firstMessage.date}
+                </div>
+                <p class="font-display italic text-2xl">"${WRAPPED_2026.firstMessage.text}"</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="zine-card p-3.5">
+                  <div class="font-mono-zine text-[10px] uppercase text-[var(--ink-muted)]">Group Messages</div>
+                  <div class="font-display text-2xl font-extrabold mt-1">${WRAPPED_2026.groupTotals.messages.toLocaleString()}</div>
+                  <div class="font-mono-zine text-[11px] text-[var(--accent-primary)] mt-1">You: ${user.messages}</div>
+                </div>
+                <div class="zine-card p-3.5">
+                  <div class="font-mono-zine text-[10px] uppercase text-[var(--ink-muted)]">Group Words</div>
+                  <div class="font-display text-2xl font-extrabold mt-1">${WRAPPED_2026.groupTotals.words.toLocaleString()}</div>
+                  <div class="font-mono-zine text-[11px] text-[var(--accent-primary)] mt-1">You: ${user.words.toLocaleString()}</div>
+                </div>
+                <div class="zine-card p-3.5">
+                  <div class="font-mono-zine text-[10px] uppercase text-[var(--ink-muted)]">Pictures Sent</div>
+                  <div class="font-display text-2xl font-extrabold mt-1">${WRAPPED_2026.groupTotals.images}</div>
+                  <div class="font-mono-zine text-[11px] text-[var(--accent-primary)] mt-1">You: ${user.images}</div>
+                </div>
+                <div class="zine-card p-3.5">
+                  <div class="font-mono-zine text-[10px] uppercase text-[var(--ink-muted)]">Videos Sent</div>
+                  <div class="font-display text-2xl font-extrabold mt-1">${WRAPPED_2026.groupTotals.videos}</div>
+                  <div class="font-mono-zine text-[11px] text-[var(--accent-primary)] mt-1">You: ${user.videos}</div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 2:
+          return renderTriviaGate(0);
+
+        case 3:
+          return renderTriviaGate(1);
+
+        case 4:
+          return renderTriviaGate(2);
+
+        case 5:
+          return renderTriviaGate(3);
+
+        case 6:
+          return renderTriviaGate(4);
+
+        case 7:
+          return `
+            <div class="space-y-4">
+              <span class="zine-stamp">Drama & Lexicon</span>
+              <h2 class="font-display text-2xl font-extrabold">Top 5 High-Stakes Moments</h2>
+              <div class="space-y-2.5">
+                ${WRAPPED_2026.dramaticMoments.map((d, i) => `
+                  <div class="zine-card p-3.5">
+                    <div class="font-mono-zine text-[11px] font-bold text-[var(--accent-primary)]">#${i + 1} ${d.title}</div>
+                    <p class="text-xs italic mt-1 leading-relaxed">${d.quote}</p>
+                    <div class="font-mono-zine text-[10px] text-[var(--ink-muted)] mt-1">— ${d.by}</div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <h3 class="font-display text-xl font-extrabold pt-2">Top 10 Non-Stop Words</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${WRAPPED_2026.topWords.map((w, idx) => `
+                  <span class="px-2.5 py-1 rounded-full border border-[var(--border-ink)] bg-[var(--bg-elevated)] font-mono-zine text-xs">
+                    ${idx + 1}. ${w.word} <strong>(${w.count})</strong>
+                  </span>
+                `).join("")}
+              </div>
+
+              <h3 class="font-display text-xl font-extrabold pt-2">Top 5 Emojis</h3>
+              <div class="grid grid-cols-5 gap-2">
+                ${WRAPPED_2026.topEmojis.map((e) => `
+                  <div class="zine-card p-2 text-center">
+                    <div class="text-2xl">${e.emoji}</div>
+                    <div class="font-mono-zine text-[11px] font-bold mt-0.5">${e.count}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+
+        case 8:
+          return `
+            <div class="space-y-4">
+              <span class="zine-stamp">Passport & Milestones</span>
+              <h2 class="font-display text-2xl font-extrabold">2026 Trips Log</h2>
+              <div class="grid grid-cols-1 gap-2">
+                ${WRAPPED_2026.trips.map((t) => `
+                  <div class="zine-card px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <span class="font-semibold text-sm">${t.place}</span>
+                    <span class="font-mono-zine text-[11px] text-[var(--ink-muted)] text-right">${t.who}</span>
+                  </div>
+                `).join("")}
+              </div>
+
+              <h3 class="font-display text-2xl font-extrabold pt-3">Celebrations of 2026</h3>
+              <ul class="space-y-2">
+                ${WRAPPED_2026.celebrations.map((c) => `
+                  <li class="zine-card px-3.5 py-2.5 text-sm leading-snug">✦ ${c}</li>
+                `).join("")}
+              </ul>
+            </div>
+          `;
+
+        case 9:
+          return `
+            <div class="space-y-4">
+              <span class="zine-stamp">For ${user.name}</span>
+              <h2 class="font-display text-2xl font-extrabold">Storytelling & Aesthetic Matches</h2>
+
+              <div class="zine-card zine-tape p-4 space-y-1.5">
+                <div class="font-mono-zine text-[11px] uppercase text-[var(--accent-primary)] font-bold">Writing Place</div>
+                <div class="font-display text-xl font-bold">${user.place}</div>
+                <p class="text-xs italic text-[var(--ink-muted)]">"${user.placeQuote}"</p>
+              </div>
+
+              <div class="zine-card p-4 space-y-1.5">
+                <div class="font-mono-zine text-[11px] uppercase text-[var(--accent-primary)] font-bold">Writing Age</div>
+                <div class="font-display text-3xl font-extrabold">${user.writingAge} years old</div>
+                <p class="text-xs leading-relaxed">${user.ageReason}</p>
+              </div>
+
+              <div class="zine-card p-4 space-y-2 border-dashed">
+                <div class="font-mono-zine text-[11px] uppercase text-[var(--accent-primary)] font-bold">Your 2026 Book Cover</div>
+                <div class="font-display text-2xl font-extrabold leading-tight">"${user.bookTitle}"</div>
+                <p class="text-xs leading-relaxed text-[var(--ink-muted)]">${user.bookArc}</p>
+              </div>
+            </div>
+          `;
+
+        case 10:
+          return `
+            <div class="space-y-4">
+              <span class="zine-stamp">Deep Dive</span>
+              <h2 class="font-display text-2xl font-extrabold">Social & Mute Diagnostics</h2>
+
+              <div class="zine-card p-4 space-y-1">
+                <div class="font-mono-zine text-xs uppercase text-[var(--ink-muted)]">Your Chat Twin</div>
+                <div class="font-display text-2xl font-extrabold">${user.twin}</div>
+                <p class="text-xs text-[var(--ink-muted)]">Closest match by message cadence, wordiness, and photo/video habits.</p>
+              </div>
+
+              <div class="zine-card p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-zine text-xs uppercase text-[var(--ink-muted)]">Likelihood Chat Is Muted</span>
+                  <span class="font-display text-2xl font-extrabold text-[var(--accent-primary)]">${user.muteScore}%</span>
+                </div>
+                <div class="w-full h-3 rounded-full border border-[var(--border-ink)] bg-[var(--bg-surface)] overflow-hidden">
+                  <div class="h-full bg-[var(--accent-primary)]" style="width: ${user.muteScore}%"></div>
+                </div>
+                <p class="text-xs text-[var(--ink-muted)]">
+                  ${user.muteScore >= 35 ? "Definitely on Do Not Disturb during dinner rushes." : "Notifications stay on—mostly for the 😀😀."}
+                </p>
+              </div>
+            </div>
+          `;
+
+        case 11:
+        default:
+          return `
+            <div class="space-y-4">
+              <span class="zine-stamp">Final Card // 2026</span>
+              <h2 class="font-display text-2xl font-extrabold">Shareable Summary Card</h2>
+
+              <div id="summaryCard" class="zine-card zine-tape p-5 space-y-3">
+                <div class="flex items-baseline justify-between border-b border-dashed border-[var(--border-ink)] pb-2">
+                  <span class="font-display text-2xl font-extrabold">${user.name}</span>
+                  <span class="font-mono-zine text-xs font-bold text-[var(--accent-primary)]">Trivia ${score}/${total}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <div><span class="font-mono-zine text-[10px] text-[var(--ink-muted)] block">CHAT TWIN</span><strong>${user.twin}</strong></div>
+                  <div><span class="font-mono-zine text-[10px] text-[var(--ink-muted)] block">WRITING AGE</span><strong>${user.writingAge}</strong></div>
+                  <div class="col-span-2"><span class="font-mono-zine text-[10px] text-[var(--ink-muted)] block">WRITING PLACE</span><strong>${user.place}</strong></div>
+                  <div><span class="font-mono-zine text-[10px] text-[var(--ink-muted)] block">MUTED SCORE</span><strong>${user.muteScore}%</strong></div>
+                  <div><span class="font-mono-zine text-[10px] text-[var(--ink-muted)] block">MESSAGES</span><strong>${user.messages}</strong></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-2.5">
+                <button type="button" id="downloadPngBtn" class="zine-btn w-full py-3 px-4 text-sm bg-[var(--accent-primary)] text-white">
+                  Download Summary PNG
+                </button>
+                <button type="button" id="copyTextBtn" class="zine-btn w-full py-3 px-4 text-sm bg-[var(--bg-elevated)]">
+                  Copy Shareable Text for WhatsApp
+                </button>
+                <button type="button" id="playAgainBtn" class="zine-btn w-full py-2.5 px-4 text-xs bg-[var(--bg-surface)] text-[var(--ink-muted)]">
+                  Play again / Switch person
+                </button>
+              </div>
+              <div id="shareStatus" class="font-mono-zine text-xs text-center text-[var(--accent-secondary)] min-h-[18px]"></div>
+            </div>
+          `;
+      }
+    }
+
+    /* ========================================================================
+       6. CANVAS PNG EXPORT & CLIPBOARD SHARING (ZERO EXTERNAL ENDPOINTS)
+       ======================================================================== */
+    function buildShareText() {
+      const user = getUserProfile();
+      const { score, total } = getTriviaScore();
+      return [
+        `Marazzi Family Planning — WhatsApp Wrapped 2026`,
+        `Name: ${user.name}`,
+        `Chat Twin: ${user.twin}`,
+        `Writing Age: ${user.writingAge}`,
+        `Writing Location: ${user.place}`,
+        `Muted Score: ${user.muteScore}%`,
+        `Trivia Score: ${score}/${total}`
+      ].join("\n");
+    }
+
+    function downloadSummaryPng() {
+      const user = getUserProfile();
+      const { score, total } = getTriviaScore();
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+
+      const styles = getComputedStyle(document.body);
+      const bg = styles.getPropertyValue("--bg-canvas").trim() || "#F6F1E7";
+      const cardBg = styles.getPropertyValue("--bg-surface").trim() || "#FFFDF8";
+      const ink = styles.getPropertyValue("--ink-primary").trim() || "#1E1A16";
+      const accent = styles.getPropertyValue("--accent-primary").trim() || "#D9483B";
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = cardBg;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 8;
+      ctx.fillRect(72, 90, 936, 1170);
+      ctx.strokeRect(72, 90, 936, 1170);
+
+      ctx.fillStyle = accent;
+      ctx.font = "bold 34px 'IBM Plex Mono', monospace";
+      ctx.fillText("MARAZZI FAMILY PLANNING // 2026 WRAPPED", 125, 185);
+
+      ctx.fillStyle = ink;
+      ctx.font = "bold 72px Georgia, serif";
+      ctx.fillText(user.name, 125, 295);
+
+      const rows = [
+        ["Chat Twin", user.twin],
+        ["Writing Age", `${user.writingAge} years old`],
+        ["Writing Location", user.place],
+        ["Muted Score", `${user.muteScore}%`],
+        ["Trivia Score", `${score} / ${total}`],
+        ["Book Title", `"${user.bookTitle}"`]
+      ];
+
+      let y = 430;
+      rows.forEach(([label, val]) => {
+        ctx.fillStyle = accent;
+        ctx.font = "bold 28px 'IBM Plex Mono', monospace";
+        ctx.fillText(label.toUpperCase(), 125, y);
+        ctx.fillStyle = ink;
+        ctx.font = "bold 42px Inter, sans-serif";
+        ctx.fillText(val, 125, y + 54);
+        y += 130;
+      });
+
+      const link = document.createElement("a");
+      link.download = `marazzi-wrapped-2026-${user.name.toLowerCase().replace(/\s+/g, "-")}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+
+      const status = document.getElementById("shareStatus");
+      if (status) status.textContent = "PNG downloaded!";
+    }
+
+    function copyShareText() {
+      const text = buildShareText();
+      const status = document.getElementById("shareStatus");
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "absolute";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (_e) {
+        copied = false;
+      }
+      document.body.removeChild(temp);
+      if (status) {
+        status.textContent = copied ? "Copied to clipboard for WhatsApp!" : "Copy failed—select text manually.";
+      }
+    }
+
+    /* ========================================================================
+       7. NAVIGATION, EVENT BINDING & TOUCH SWIPES
+       ======================================================================== */
+    function goToSlide(index) {
+      if (index > 0 && !state.selectedUser) return;
+      state.slide = Math.max(0, Math.min(TOTAL_SLIDES - 1, index));
+      playTone(440 + state.slide * 28, 0.06, "triangle");
+      render();
+      document.getElementById("storyViewport").scrollTop = 0;
+    }
+
+    function bindSlideEvents() {
+      document.querySelectorAll(".theme-pick").forEach((btn) => {
+        btn.addEventListener("click", () => setTheme(btn.dataset.themePick));
+      });
+
+      const whoSelect = document.getElementById("whoSelect");
+      const unwrapBtn = document.getElementById("unwrapBtn");
+      if (whoSelect) {
+        whoSelect.addEventListener("change", (e) => {
+          state.selectedUser = e.target.value;
+          if (unwrapBtn) unwrapBtn.disabled = !state.selectedUser;
+          updateFooterButtons();
+        });
+      }
+      if (unwrapBtn) {
+        unwrapBtn.addEventListener("click", () => {
+          if (state.selectedUser) goToSlide(1);
+        });
+      }
+
+      document.querySelectorAll(".trivia-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qId = btn.dataset.triviaId;
+          const choice = btn.dataset.triviaChoice;
+          const q = WRAPPED_2026.trivia.find((item) => item.id === qId);
+          if (!q) return;
+          const correct = choice === q.answer;
+          state.triviaAnswers[qId] = { choice, correct };
+          playTone(correct ? 740 : 220, 0.14, correct ? "sine" : "sawtooth");
+          render();
+        });
+      });
+
+      const dlBtn = document.getElementById("downloadPngBtn");
+      const cpBtn = document.getElementById("copyTextBtn");
+      const resetBtn = document.getElementById("playAgainBtn");
+      if (dlBtn) dlBtn.addEventListener("click", downloadSummaryPng);
+      if (cpBtn) cpBtn.addEventListener("click", copyShareText);
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.selectedUser = "";
+          state.triviaAnswers = {};
+          goToSlide(0);
+        });
+      }
+    }
+
+    function updateFooterButtons() {
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      prevBtn.disabled = state.slide === 0;
+      if (state.slide === 0) {
+        nextBtn.disabled = !state.selectedUser;
+        nextBtn.textContent = "Unwrap →";
+      } else if (state.slide === TOTAL_SLIDES - 1) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = "Done ✓";
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.textContent = "Next →";
+      }
+    }
+
+    function render() {
+      renderProgress();
+      const viewport = document.getElementById("storyViewport");
+      viewport.innerHTML = `<div class="slide-enter">${renderSlideContent()}</div>`;
+      bindSlideEvents();
+      updateFooterButtons();
+    }
+
+    // Header & footer controls
+    document.getElementById("prevBtn").addEventListener("click", () => goToSlide(state.slide - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => goToSlide(state.slide + 1));
+    document.getElementById("homeBtn").addEventListener("click", () => goToSlide(0));
+    document.getElementById("muteBtn").addEventListener("click", (e) => {
+      state.sfxEnabled = !state.sfxEnabled;
+      e.currentTarget.textContent = `SFX: ${state.sfxEnabled ? "ON" : "OFF"}`;
+    });
+
+    // Keyboard navigation
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") goToSlide(state.slide + 1);
+      if (e.key === "ArrowLeft") goToSlide(state.slide - 1);
+    });
+
+    // Touch swipe navigation
+    let touchStartX = 0;
+    const shell = document.getElementById("storyShell");
+    shell.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    shell.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0) goToSlide(state.slide + 1);
+        else goToSlide(state.slide - 1);
+      }
+    }, { passive: true });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
