@@ -873,7 +873,7 @@ const DATA = {
 /* ================================================================
    STATE
    ================================================================ */
-const TOTAL_SLIDES = 14; // 0 = front page, 1–13 content
+const TOTAL_SLIDES = 15; // 0 = front page, 1–14 content
 const state = {
   slide: 0,
   user: null,
@@ -921,11 +921,12 @@ function renderSlide() {
     case 6:  return slideTriviaQ(3);
     case 7:  return slideTriviaQ(4);
     case 8:  return slideDramaLexicon();
-    case 9:  return slideTripsAndCelebrations();
-    case 10: return slideWritingPlace(user);
-    case 11: return slideWritingAge(user);
-    case 12: return slideDeepDive(user);
-    case 13: return slideSummary(user);
+    case 9:  return slideJosh();
+    case 10: return slideTripsAndCelebrations();
+    case 11: return slideWritingPlace(user);
+    case 12: return slideWritingAge(user);
+    case 13: return slideDeepDive(user);
+    case 14: return slideSummary(user);
     default: return slideSummary(user);
   }
 }
@@ -1236,6 +1237,29 @@ function slideDeepDive(user) {
 }
 
 /* ---- SLIDE 13: Summary Card ---- */
+/* ---- Josh's MapTap arrogance ---- */
+function slideJosh() {
+  return `
+  <div class="slide" style="gap:10px;">
+    <span class="chip amber">Special Investigation</span>
+    <h2 class="h2">Josh’s MapTap<br>arrogance 👑</h2>
+    <div class="card glow-amber" style="padding:14px;">
+      <p class="stat-label" style="margin-bottom:4px;">Exhibit A · Joshua, Aug 19</p>
+      <p style="font-size:14px; line-height:1.45;">“Going to be a tough day for you jyven”</p>
+    </div>
+    <div class="card " style="padding:14px;">
+      <p class="stat-label" style="margin-bottom:4px;">The challenger · Jiven</p>
+      <p style="font-size:14px; line-height:1.45;">“Looking forward to beating Josh lol”</p>
+    </div>
+    <div class="card " style="padding:14px;">
+      <p class="stat-label" style="margin-bottom:4px;">Public opinion · Stefano</p>
+      <p style="font-size:14px; line-height:1.45;">“I want to be in the tournament especially if Josh Willems loses! 😀”</p>
+    </div>
+    <p class="body-sm">The verdict: unbearably, he won. 🏆</p>
+    <p class="body-xs">Arrogance level: 100/100 (a highly unscientific score)</p>
+  </div>`;
+}
+
 function slideSummary(user) {
   const { score, total } = triviaScore();
   return `
@@ -1305,7 +1329,7 @@ function render() {
   bindEvents();
 
   // Animate mute bar if on that slide
-  if (state.slide === 12) {
+  if (state.slide === 13) {
     const user = getUser();
     requestAnimationFrame(() => {
       setTimeout(() => {
