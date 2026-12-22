@@ -1360,6 +1360,7 @@ function bindEvents() {
   const sel = document.getElementById('who-select');
   if (sel) sel.addEventListener('change', e => {
     state.user = e.target.value;
+    document.getElementById('unwrap-btn').disabled = !state.user;
     updateNav();
   });
   const unwrap = document.getElementById('unwrap-btn');
