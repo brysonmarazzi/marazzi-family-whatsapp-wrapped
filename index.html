@@ -1399,7 +1399,9 @@ function bindEvents() {
       `✍️ Writing Age: ${user.writingAge}`,
       `📍 Writing Place: ${user.place}`,
       `🔕 Muted Score: ${user.muteScore}%`,
-      `📖 "${user.bookTitle}"`
+      `📖 "${user.bookTitle}"`,
+      ``,
+      `https://brysonmarazzi.github.io/marazzi-family-whatsapp-wrapped/`
     ].join('\n');
 
     if (navigator.share) {
@@ -1419,7 +1421,7 @@ function bindEvents() {
   if (copyBtn) copyBtn.addEventListener('click', () => {
     const user = getUser();
     const { score, total } = triviaScore();
-    const text = `Marazzi Family Planning — WhatsApp Wrapped 2026\n${user.name}\nMessages: ${user.msgs} | Words: ${user.words}\nTrivia: ${score}/${total} | Twin: ${user.twin}\nWriting Age: ${user.writingAge} | Muted: ${user.muteScore}%\n"${user.bookTitle}"`;
+    const text = `Marazzi Family Planning — WhatsApp Wrapped 2026\n${user.name}\nMessages: ${user.msgs} | Words: ${user.words}\nTrivia: ${score}/${total} | Twin: ${user.twin}\nWriting Age: ${user.writingAge} | Muted: ${user.muteScore}%\n"${user.bookTitle}"\n\nhttps://brysonmarazzi.github.io/marazzi-family-whatsapp-wrapped/`;
     fallbackCopy(text, status);
   });
 
